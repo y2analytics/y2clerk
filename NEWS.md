@@ -7,6 +7,7 @@
 * `multi_freqs()` accepts stems as bare symbols, strings, or a character vector via `all_of()` / `any_of()`.
 * `multi_freqs()` gains `separator` (default `c("_", "r")`) and `ignore.case` arguments, both passed through to `stem()`.
 * `multi_freqs()` gains a `.by` argument for per-call grouping, matching `freqs()`.
+* `freqs()` and `multi_freqs()` now accept a `conjoint_df` from y2conjoint. It is converted to a plain tibble internally, so its protected-column guards no longer error.
 * `multi_freqs()` now validates its inputs up front (dataset, boolean flags, `digits`, `separator`, and the `wt` / `unweighted_ns` combination) with clear, `multi_freqs()`-attributed error messages, matching `freqs()`.
 
 ## Maintenance
