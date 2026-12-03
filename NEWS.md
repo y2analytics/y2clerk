@@ -1,6 +1,7 @@
 # y2clerk 1.0.0
 ## Breaking changes
 * `multi_freqs()` now selects a stem's columns with the `stem()` tidyselect helper. Pass the question **stem** (e.g. `multi_freqs(df, Q1)`), not an individual column (e.g. `multi_freqs(df, Q1_1)`). Passing an actual variable now warns and returns no rows for that stem.
+* `qnr_converter()` has been removed (it was deprecated). The `httr`, `jsonlite`, `officer`, and `lifecycle` dependencies were dropped with it.
 
 ## New features
 * `multi_freqs()` accepts stems as bare symbols, strings, or a character vector via `all_of()` / `any_of()`.
