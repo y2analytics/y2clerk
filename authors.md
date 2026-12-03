@@ -31,7 +31,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/y2analytics/y2clerk/blob/rc-1.0.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/y2analytics/y2clerk/blob/master/DESCRIPTION)
 
 Riding S, Carter L, Moffitt N, Eliason J, Gilchrist T, Solomon P,
 Heimuli C, Scott D, Hubbs A (2026). *y2clerk: Our Resident Tabulation
