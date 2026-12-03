@@ -77,6 +77,8 @@ freqs <- function(
   rlang::check_bool(show_missing_levels)
   rlang::check_number_whole(digits, min = 0)
 
+  dataset <- unwrap_conjoint(dataset)
+
   # .by grouping: resolve tidy-selection and apply as grouping
   was_grouped <- dplyr::is.grouped_df(dataset)
   dataset <- apply_by(dataset, rlang::enquo(.by))

@@ -101,6 +101,8 @@ multi_freqs <- function(
     rlang::check_string(sep, arg = "separator")
   }
 
+  dataset <- unwrap_conjoint(dataset)
+
   # .by grouping: resolve tidy-selection and apply as grouping
   dataset <- apply_by(dataset, rlang::enquo(.by))
 
