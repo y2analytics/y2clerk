@@ -38,6 +38,8 @@
 <h3 id="breaking-changes-1-0-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-0-0"></a></h3>
 <ul><li>
 <code><a href="../reference/multi_freqs.html">multi_freqs()</a></code> now selects a stem’s columns with the <code><a href="../reference/stem.html">stem()</a></code> tidyselect helper. Pass the question <strong>stem</strong> (e.g. <code>multi_freqs(df, Q1)</code>), not an individual column (e.g. <code>multi_freqs(df, Q1_1)</code>). Passing an actual variable now warns and returns no rows for that stem.</li>
+<li>
+<code>qnr_converter()</code> has been removed (it was deprecated). The <code>httr</code>, <code>jsonlite</code>, <code>officer</code>, and <code>lifecycle</code> dependencies were dropped with it.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="new-features-1-0-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-0-0"></a></h3>
@@ -47,6 +49,8 @@
 <code><a href="../reference/multi_freqs.html">multi_freqs()</a></code> gains <code>separator</code> (default <code>c("_", "r")</code>) and <code>ignore.case</code> arguments, both passed through to <code><a href="../reference/stem.html">stem()</a></code>.</li>
 <li>
 <code><a href="../reference/multi_freqs.html">multi_freqs()</a></code> gains a <code>.by</code> argument for per-call grouping, matching <code><a href="../reference/freqs.html">freqs()</a></code>.</li>
+<li>
+<code><a href="../reference/freqs.html">freqs()</a></code> and <code><a href="../reference/multi_freqs.html">multi_freqs()</a></code> now accept a <code>conjoint_df</code> from y2conjoint. It is converted to a plain tibble internally, so its protected-column guards no longer error.</li>
 <li>
 <code><a href="../reference/multi_freqs.html">multi_freqs()</a></code> now validates its inputs up front (dataset, boolean flags, <code>digits</code>, <code>separator</code>, and the <code>wt</code> / <code>unweighted_ns</code> combination) with clear, <code><a href="../reference/multi_freqs.html">multi_freqs()</a></code>-attributed error messages, matching <code><a href="../reference/freqs.html">freqs()</a></code>.</li>
 </ul></div>

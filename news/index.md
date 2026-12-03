@@ -11,6 +11,9 @@
   (e.g. `multi_freqs(df, Q1)`), not an individual column
   (e.g. `multi_freqs(df, Q1_1)`). Passing an actual variable now warns
   and returns no rows for that stem.
+- `qnr_converter()` has been removed (it was deprecated). The `httr`,
+  `jsonlite`, `officer`, and `lifecycle` dependencies were dropped with
+  it.
 
 ### New features
 
@@ -25,6 +28,11 @@
 - [`multi_freqs()`](https://y2analytics.github.io/y2clerk/reference/multi_freqs.md)
   gains a `.by` argument for per-call grouping, matching
   [`freqs()`](https://y2analytics.github.io/y2clerk/reference/freqs.md).
+- [`freqs()`](https://y2analytics.github.io/y2clerk/reference/freqs.md)
+  and
+  [`multi_freqs()`](https://y2analytics.github.io/y2clerk/reference/multi_freqs.md)
+  now accept a `conjoint_df` from y2conjoint. It is converted to a plain
+  tibble internally, so its protected-column guards no longer error.
 - [`multi_freqs()`](https://y2analytics.github.io/y2clerk/reference/multi_freqs.md)
   now validates its inputs up front (dataset, boolean flags, `digits`,
   `separator`, and the `wt` / `unweighted_ns` combination) with clear,
