@@ -987,3 +987,18 @@ test_that("freqs returns empty if a tidyselect function is used to and does not 
       tibble::as_tibble()
   )
 })
+
+test_that("errors raised while evaluating the dataset argument are not rewritten", {
+  expect_error(
+    freqs(stop("upstream failure")),
+    "upstream failure",
+    fixed = TRUE
+  )
+  expect_error(
+    responses |>
+      dplyr::mutate(x = stop("upstream failure")) |>
+      freqs(),
+    "upstream failure",
+    fixed = TRUE
+  )
+})

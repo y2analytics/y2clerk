@@ -141,7 +141,7 @@ check_data_frame2 <- function(dataset, d_name = rlang::caller_arg(dataset)) {
   env <- rlang::caller_env()
   caller_call <- rlang::caller_call()
 
-  tryCatch(
+  withCallingHandlers(
     rlang::check_data_frame(dataset, call = env),
     error = function(e) {
       if (grepl("must be used within a", conditionMessage(e), fixed = TRUE)) {
@@ -161,8 +161,6 @@ check_data_frame2 <- function(dataset, d_name = rlang::caller_arg(dataset)) {
           ),
           call = env
         )
-      } else {
-        stop(e)
       }
     }
   )
